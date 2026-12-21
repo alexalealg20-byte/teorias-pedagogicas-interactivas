@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Organizador gráfico interactivo sobre constructivismo, conectivismo y aprendizaje situado.">
+<title>Teorías pedagógicas | Organizador interactivo</title>
+<style>
+:root{--ink:#354052;--muted:#657184;--paper:#fffdfb;--lav:#eee8fb;--pink:#fbe7ed;--mint:#e3f3eb;--blue:#e4effa;--butter:#fbf1d7;--line:#e8e5e1;--accent:#8172ad}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5effb,#fdf1f0 48%,#eef7f2);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.55}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 54px}.hero{background:rgba(255,255,255,.82);border:1px solid #fff;border-radius:28px;padding:34px 30px;box-shadow:0 14px 40px #4d456012;display:grid;grid-template-columns:1.5fr .8fr;gap:18px;align-items:center}
+.kicker{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#8779ae}.hero h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;margin:10px 0 14px;letter-spacing:-.04em}.hero p{max-width:650px;color:var(--muted);margin:0}.hero-art{width:100%;max-width:270px;justify-self:center}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{background:#f2edf9;border-radius:99px;padding:6px 12px;font-size:.82rem;color:#655985;font-weight:700}
+section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:15px}.section-head h2{margin:0;font-size:1.45rem;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid #fff;background:#fffdfc;border-radius:22px;padding:20px;box-shadow:0 8px 24px #4d45600b;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #4d456018}.card:nth-child(1) .art{background:var(--lav)}.card:nth-child(2) .art{background:var(--mint)}.card:nth-child(3) .art{background:var(--pink)}
+.art{height:130px;border-radius:16px;display:grid;place-items:center;margin-bottom:15px}.art svg{width:116px;height:100px}.card h3{font-size:1.18rem;margin:0 0 5px}.authors{font-size:.84rem;color:#8172a5;font-weight:700;margin-bottom:9px}.card p{font-size:.92rem;color:var(--muted);margin:0 0 14px}.card button,.tab,.quiz button{border:0;cursor:pointer;font:inherit;font-weight:750;border-radius:12px;padding:10px 14px;transition:filter .2s,transform .2s}.card button{margin-top:auto;background:#f0edf8;color:#625487}.card:nth-child(2) button{background:#e7f3ec;color:#47765e}.card:nth-child(3) button{background:#faeaf0;color:#9b6177}button:hover{filter:brightness(.97);transform:translateY(-1px)}
+.detail{display:none;margin-top:13px;padding:14px;border-radius:14px;background:#faf8fc;border:1px solid var(--line);font-size:.9rem}.detail.open{display:block}.detail strong{color:#554a72}.detail ul{margin:7px 0 0;padding-left:19px}.detail li{margin:4px 0}
+.compare{background:#fffdfc;border:1px solid #fff;border-radius:22px;padding:20px;box-shadow:0 8px 24px #4d45600b;overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#655985;background:#f6f2fa}td:first-child{font-weight:750;color:#4b5362}tr:last-child td{border-bottom:0}
+.application{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.app{padding:17px;border-radius:18px}.app:nth-child(1){background:var(--lav)}.app:nth-child(2){background:var(--mint)}.app:nth-child(3){background:var(--pink)}.app b{display:block;margin-bottom:5px}.app p{margin:0;color:#5f6876;font-size:.9rem}
+.quiz{background:#fffdfc;border:1px solid #fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px #4d45600b}.q{font-weight:750;margin:0 0 12px}.answers{display:flex;gap:9px;flex-wrap:wrap}.quiz button{background:#f1eef8;color:#5d527d}.feedback{min-height:25px;margin-top:12px;font-size:.9rem;font-weight:700;color:#567b65}
+footer{text-align:center;color:#77808c;font-size:.82rem;margin-top:32px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{max-width:180px}.cards,.application{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:4px}.wrap{padding:16px 13px 38px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+ <div>
+  <div class="kicker">Organizador gráfico interactivo</div>
+  <h1>Tres miradas para comprender cómo aprendemos</h1>
+  <p>Explora tres teorías pedagógicas y descubre qué cambia en la enseñanza, el aprendizaje y el uso de herramientas digitales.</p>
+  <div class="pills"><span class="pill">Constructivismo</span><span class="pill">Conectivismo</span><span class="pill">Aprendizaje situado</span></div>
+ </div>
+ <svg class="hero-art" viewBox="0 0 260 210" role="img" aria-label="Ilustración de libros, ideas y conexiones">
+  <path d="M35 157 Q130 190 225 150" fill="none" stroke="#c8bddf" stroke-width="5" stroke-linecap="round"/>
+  <rect x="55" y="91" width="65" height="69" rx="8" fill="#d9cfee" transform="rotate(-8 55 91)"/>
+  <rect x="119" y="83" width="72" height="77" rx="8" fill="#cce7d8" transform="rotate(7 119 83)"/>
+  <path d="M88 99 L91 147 M145 99 L151 151" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="129" cy="42" r="22" fill="#f7dfaa"/><path d="M129 12v-8m0 76v-8m30-30h8m-76 0h8m51-21 6-6m-54 54 6-6m42 0 6 6m-54-54 6 6" stroke="#d2a85e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M128 30v22m-10-11h20" stroke="#a47f39" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="205" cy="54" r="10" fill="#f4cbd8"/><circle cx="48" cy="54" r="8" fill="#c9dff3"/>
+  <path d="M139 42 196 54M119 42 56 54" stroke="#b8accf" stroke-width="2" stroke-dasharray="4 5"/>
+ </svg>
+</header>
+
+<section>
+ <div class="section-head"><h2>Explora las teorías</h2><p>Selecciona “Ver ideas clave” en cada tarjeta.</p></div>
+ <div class="cards">
+  <article class="card">
+   <div class="art"><svg viewBox="0 0 130 110" role="img" aria-label="Piezas que construyen una idea"><rect x="19" y="57" width="38" height="31" rx="7" fill="#b7a8d9"/><rect x="62" y="35" width="48" height="53" rx="8" fill="#d4c9ed"/><path d="M35 57v-9a8 8 0 0 1 16 0v9M78 35V24a8 8 0 0 1 16 0v11" fill="none" stroke="#8878b2" stroke-width="5"/><circle cx="39" cy="29" r="10" fill="#f5dca6"/><path d="M39 18v-6m-11 17h-6" stroke="#c69d51" stroke-width="3" stroke-linecap="round"/></svg></div>
+   <h3>Constructivismo</h3><div class="authors">Jean Piaget · Lev Vygotsky</div>
+   <p>Aprendemos al construir significados desde lo que ya sabemos y al interactuar con otros.</p>
+   <button onclick="toggle('d1',this)">Ver ideas clave +</button>
+   <div class="detail" id="d1"><strong>Principio:</strong> aprender haciendo, explorando y relacionando saberes.<ul><li><strong>Docente:</strong> orienta, propone retos y acompaña.</li><li><strong>Estudiante:</strong> participa, experimenta y construye.</li><li><strong>En digital:</strong> simuladores, mapas conceptuales y proyectos colaborativos.</li></ul></div>
+  </article>
+  <article class="card">
+   <div class="art"><svg viewBox="0 0 130 110" role="img" aria-label="Nodos conectados en una red"><g stroke="#82b69a" stroke-width="4"><path d="M27 54 64 24 103 52 68 88 27 54 103 52M64 24 68 88"/></g><circle cx="27" cy="54" r="12" fill="#b9dfc9"/><circle cx="64" cy="24" r="12" fill="#d2eadd"/><circle cx="103" cy="52" r="12" fill="#a9d4bb"/><circle cx="68" cy="88" r="12" fill="#c6e6d3"/><circle cx="64" cy="24" r="4" fill="#fff"/><circle cx="27" cy="54" r="4" fill="#fff"/><circle cx="103" cy="52" r="4" fill="#fff"/><circle cx="68" cy="88" r="4" fill="#fff"/></svg></div>
+   <h3>Conectivismo</h3><div class="authors">George Siemens · Stephen Downes</div>
+   <p>El conocimiento se distribuye en redes, fuentes, personas y recursos digitales.</p>
+   <button onclick="toggle('d2',this)">Ver ideas clave +</button>
+   <div class="detail" id="d2"><strong>Principio:</strong> aprender es crear y mantener conexiones útiles.<ul><li><strong>Docente:</strong> guía la búsqueda y ayuda a evaluar fuentes.</li><li><strong>Estudiante:</strong> conecta, selecciona y actualiza información.</li><li><strong>En digital:</strong> comunidades virtuales, redes académicas y curación de contenidos.</li></ul></div>
+  </article>
+  <article class="card">
+   <div class="art"><svg viewBox="0 0 130 110" role="img" aria-label="Personas aprendiendo en comunidad"><path d="M19 84h92" stroke="#c68da2" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="37" r="13" fill="#e9b9ca"/><circle cx="87" cy="37" r="13" fill="#f2d2dc"/><path d="M20 79q2-28 22-28t22 28M65 79q2-28 22-28t22 28" fill="#e8c0ce"/><path d="M53 24q12-15 24 0" fill="none" stroke="#bd8298" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="15" r="5" fill="#f3d99f"/></svg></div>
+   <h3>Aprendizaje situado</h3><div class="authors">Jean Lave · Etienne Wenger</div>
+   <p>Aprendemos participando en prácticas reales y comunidades donde el conocimiento tiene sentido.</p>
+   <button onclick="toggle('d3',this)">Ver ideas clave +</button>
+   <div class="detail" id="d3"><strong>Principio:</strong> aprender mediante la participación en contextos auténticos.<ul><li><strong>Docente:</strong> crea experiencias y acompaña la práctica.</li><li><strong>Estudiante:</strong> aprende con otros y asume responsabilidades.</li><li><strong>En digital:</strong> proyectos con problemas reales, simulaciones y comunidades de práctica.</li></ul></div>
+  </article>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>Comparación rápida</h2><p>Tres enfoques, tres énfasis.</p></div>
+ <div class="compare"><table><thead><tr><th>Teoría</th><th>¿Dónde pone el énfasis?</th><th>¿Cómo se aprende?</th></tr></thead><tbody>
+ <tr><td>Constructivismo</td><td>Construcción personal y social del saber.</td><td>Explorando, reflexionando y colaborando.</td></tr>
+ <tr><td>Conectivismo</td><td>Redes y conexiones de conocimiento.</td><td>Buscando, conectando y evaluando información.</td></tr>
+ <tr><td>Aprendizaje situado</td><td>Contexto y práctica social.</td><td>Participando en actividades auténticas.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section>
+ <div class="section-head"><h2>¿Cómo se llevan al entorno digital?</h2><p>Ejemplos sencillos de aplicación.</p></div>
+ <div class="application">
+  <div class="app"><b>🧩 Constructivismo</b><p>Crear una infografía o resolver un reto usando un simulador y conocimientos previos.</p></div>
+  <div class="app"><b>🌐 Conectivismo</b><p>Investigar un tema en fuentes confiables y compartir hallazgos en un foro o mural digital.</p></div>
+  <div class="app"><b>🤝 Aprendizaje situado</b><p>Desarrollar en equipo una propuesta digital para atender una necesidad de la comunidad.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><h2>Comprueba lo aprendido</h2><p>Mini actividad interactiva.</p></div>
+ <div class="quiz">
+  <p class="q" id="question">¿Qué teoría destaca el aprendizaje mediante redes y conexiones?</p>
+  <div class="answers" id="answers">
+   <button onclick="answer(0)">Constructivismo</button><button onclick="answer(1)">Conectivismo</button><button onclick="answer(2)">Aprendizaje situado</button>
+  </div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+ </div>
+</section>
+<footer>Recurso educativo elaborado con apoyo de herramientas digitales. Contenido con fines académicos.</footer>
+</main>
+<script>
+function toggle(id,btn){const el=document.getElementById(id);const open=el.classList.toggle('open');btn.textContent=open?'Ocultar ideas −':'Ver ideas clave +';}
+const questions=[
+ {q:'¿Qué teoría destaca el aprendizaje mediante redes y conexiones?',a:['Constructivismo','Conectivismo','Aprendizaje situado'],c:1,why:'¡Correcto! El conectivismo resalta las conexiones entre personas, fuentes y recursos.'},
+ {q:'¿Qué teoría relaciona el aprendizaje con prácticas y contextos reales?',a:['Aprendizaje situado','Conectivismo','Constructivismo'],c:0,why:'¡Muy bien! El aprendizaje situado ocurre mediante la participación en prácticas auténticas.'},
+ {q:'¿Qué teoría entiende al estudiante como constructor activo de significados?',a:['Conectivismo','Aprendizaje situado','Constructivismo'],c:2,why:'¡Exacto! El constructivismo destaca la construcción activa del conocimiento.'}
+];let qi=0;
+function answer(n){const q=questions[qi];const f=document.getElementById('feedback');if(n===q.c){f.textContent=q.why;qi=(qi+1)%questions.length;setTimeout(()=>{const next=questions[qi];document.getElementById('question').textContent=next.q;document.getElementById('answers').innerHTML=next.a.map((v,i)=>`<button onclick="answer(${i})">${v}</button>`).join('');f.textContent='';},1500);}else{f.textContent='Inténtalo de nuevo. Lee las ideas clave de las tarjetas.';}}
+</script>
+</body>
+</html>
